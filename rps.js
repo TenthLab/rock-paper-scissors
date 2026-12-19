@@ -12,3 +12,10 @@ let computerScore = 0;
 function getComputerChoice() {
   return choices[Math.floor(Math.random() * choices.length)];
 }
+
+function playRound(humanChoice, computerChoice) {
+  if (humanChoice === computerChoice) {
+    resultDisplay.textContent = `You both chose ${humanChoice}. It's a tie!`;
+    return;
+  }
+}
