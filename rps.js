@@ -54,3 +54,11 @@ function resetGame() {
   choiceButtons.forEach((button) => (button.disabled = false));
   resetButton.hidden = true;
 }
+
+choiceButtons.forEach((button) => {
+  button.addEventListener("click", () =>
+    playRound(button.dataset.choice, getComputerChoice()),
+  );
+});
+
+resetButton.addEventListener("click", resetGame);
