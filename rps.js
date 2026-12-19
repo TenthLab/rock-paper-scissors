@@ -1,0 +1,10 @@
+const choices = ["rock", "paper", "scissors"];
+const winningScore = 5;
+const humanScoreDisplay = document.querySelector("#human-score");
+const computerScoreDisplay = document.querySelector("#computer-score");
+const resultDisplay = document.querySelector("#result");
+const choiceButtons = document.querySelectorAll(".choice");
+const resetButton = document.querySelector("#reset");
+
+let humanScore = 0;
+let computerScore = 0;
