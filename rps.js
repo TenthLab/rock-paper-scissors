@@ -42,3 +42,15 @@ function updateScore() {
   humanScoreDisplay.textContent = humanScore;
   computerScoreDisplay.textContent = computerScore;
 }
+
+function resetGame() {
+  humanScore = 0;
+  computerScore = 0;
+
+  updateScore();
+
+  resultDisplay.textContent = "Choose a hand to start.";
+
+  choiceButtons.forEach((button) => (button.disabled = false));
+  resetButton.hidden = true;
+}
