@@ -20,10 +20,10 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-const humanWins = (humanChoice === "rock" && computerChoice === "scissors") ||
-                  (humanChoice === "paper" && computerChoice === "rock") ||
-                  (humanChoice === "scissors" && computerChoice === "paper");
-
+const humanWins =
+  (humanChoice === "rock" && computerChoice === "scissors") ||
+  (humanChoice === "paper" && computerChoice === "rock") ||
+  (humanChoice === "scissors" && computerChoice === "paper");
 const roundWinner = humanWins ? humanChoice : computerChoice;
 const roundLoser = humanWins ? computerChoice : humanChoice;
 
@@ -31,3 +31,5 @@ if (humanWins) humanScore += 1;
 else computerScore += 1;
 
 updateScore();
+resultDisplay.textContent = `${capitalize(roundWinner)} beats ${roundLoser}. ${humanWins ? "You win this round!" : "Computer wins this round."
+}`;
