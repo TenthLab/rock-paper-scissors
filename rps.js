@@ -18,7 +18,7 @@ function playRound(humanChoice, computerChoice) {
     resultDisplay.textContent = `You both chose ${humanChoice}. It's a tie!`;
     return;
   }
-  
+
   const humanWins =
     (humanChoice === "rock" && computerChoice === "scissors") ||
     (humanChoice === "paper" && computerChoice === "rock") ||
@@ -32,6 +32,15 @@ function playRound(humanChoice, computerChoice) {
   updateScore();
   resultDisplay.textContent = `${capitalize(roundWinner)} beats ${roundLoser}. ${humanWins ? "You win this round!" : "Computer wins this round."
   }`;
+
+  if (humanScore === winningScore || computerScore === winningScore) {
+  resultDisplay.textContent += humanWins
+    ? " You win the game!"
+    : " Computer wins the game.";
+
+  choiceButtons.forEach((button) => (button.disabled = true));
+  resetButton.hidden = false;
+}
 }
 
 
