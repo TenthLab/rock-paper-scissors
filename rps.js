@@ -33,3 +33,12 @@ else computerScore += 1;
 updateScore();
 resultDisplay.textContent = `${capitalize(roundWinner)} beats ${roundLoser}. ${humanWins ? "You win this round!" : "Computer wins this round."
 }`;
+
+function capitalize(word) {
+  return word[0].toUpperCase() + word.slice(1);
+}
+
+function updateScore() {
+  humanScoreDisplay.textContent = humanScore;
+  computerScoreDisplay.textContent = computerScore;
+}
