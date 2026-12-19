@@ -19,3 +19,15 @@ function playRound(humanChoice, computerChoice) {
     return;
   }
 }
+
+const humanWins = (humanChoice === "rock" && computerChoice === "scissors") ||
+                  (humanChoice === "paper" && computerChoice === "rock") ||
+                  (humanChoice === "scissors" && computerChoice === "paper");
+
+const roundWinner = humanWins ? humanChoice : computerChoice;
+const roundLoser = humanWins ? computerChoice : humanChoice;
+
+if (humanWins) humanScore += 1;
+else computerScore += 1;
+
+updateScore();
