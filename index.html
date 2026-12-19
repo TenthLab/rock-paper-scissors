@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game">
+        <p class="eyebrow">A quick little game</p>
+        <h1>Rock paper scissors</h1>
+        <p class="instructions">First to five wins. Make your move.</p>
+
+        <section class="scoreboard" aria-label="Score">
+            <div class="score">
+                <span class="score-label">You</span>
+                <span class="score-value" id="human-score">0</span>
+            </div>
+            <span class="score-divider" aria-hidden="true">:</span>
+            <div class="score">
+                <span class="score-label">Computer</span>
+                <span class="score-value" id="computer-score">0</span>
+            </div>
+        </section>
+
+        <p class="result" id="result" aria-live="polite">Choose a hand to start.</p>
+
+        <div class="choices" aria-label="Choose your hand">
+            <button class="choice" type="button" data-choice="rock">Rock</button>
+            <button class="choice" type="button" data-choice="paper">Paper</button>
+            <button class="choice" type="button" data-choice="scissors">Scissors</button>
+        </div>
+
+        <button class="reset" id="reset" type="button" hidden>Play again</button>
+    </main>
+    <script src="RPS.JS" defer></script>
+</body>
+</html>
