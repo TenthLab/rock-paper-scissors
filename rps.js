@@ -18,21 +18,22 @@ function playRound(humanChoice, computerChoice) {
     resultDisplay.textContent = `You both chose ${humanChoice}. It's a tie!`;
     return;
   }
+  
+  const humanWins =
+    (humanChoice === "rock" && computerChoice === "scissors") ||
+    (humanChoice === "paper" && computerChoice === "rock") ||
+    (humanChoice === "scissors" && computerChoice === "paper");
+  const roundWinner = humanWins ? humanChoice : computerChoice;
+  const roundLoser = humanWins ? computerChoice : humanChoice;
+  
+  if (humanWins) humanScore += 1;
+  else computerScore += 1;
+  
+  updateScore();
+  resultDisplay.textContent = `${capitalize(roundWinner)} beats ${roundLoser}. ${humanWins ? "You win this round!" : "Computer wins this round."
+  }`;
 }
 
-const humanWins =
-  (humanChoice === "rock" && computerChoice === "scissors") ||
-  (humanChoice === "paper" && computerChoice === "rock") ||
-  (humanChoice === "scissors" && computerChoice === "paper");
-const roundWinner = humanWins ? humanChoice : computerChoice;
-const roundLoser = humanWins ? computerChoice : humanChoice;
-
-if (humanWins) humanScore += 1;
-else computerScore += 1;
-
-updateScore();
-resultDisplay.textContent = `${capitalize(roundWinner)} beats ${roundLoser}. ${humanWins ? "You win this round!" : "Computer wins this round."
-}`;
 
 function capitalize(word) {
   return word[0].toUpperCase() + word.slice(1);
